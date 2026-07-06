@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mars 的庆功宴</title>
+<meta name="description" content="DOTA2 同人页面:战神 Mars 的庆功宴。按下按钮,看看战神今晚喝什么。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #120d09;
+    --bg-warm: #221610;
+    --bronze: #c08a3e;
+    --bronze-dark: #7a5424;
+    --gold: #e8c874;
+    --crimson: #a03227;
+    --crimson-dark: #5f1d16;
+    --parchment: #e9ddc7;
+    --parchment-dim: #b9a98a;
+    --serif-latin: "Cinzel", Georgia, "Times New Roman", serif;
+    --serif-cjk: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--serif-cjk);
+    color: var(--parchment);
+    background:
+      radial-gradient(ellipse 120% 70% at 50% -10%, rgba(160, 50, 39, .22), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 50% 115%, rgba(192, 138, 62, .14), transparent 65%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-warm) 55%, var(--bg-deep) 100%);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* subtle vignette */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 130% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55) 100%);
+    z-index: 1;
+  }
+
+  /* ---- floating embers ---- */
+  .ember {
+    position: fixed;
+    bottom: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 196, 110, .95) 0%, rgba(214, 108, 44, .55) 55%, transparent 75%);
+    pointer-events: none;
+    animation: rise linear infinite;
+    z-index: 0;
+  }
+  @keyframes rise {
+    0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+    8%   { opacity: .85; }
+    70%  { opacity: .5; }
+    100% { transform: translate(var(--drift), -105vh) scale(.35); opacity: 0; }
+  }
+
+  main {
+    position: relative;
+    z-index: 2;
+    width: min(92vw, 720px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(20px, 4vh, 48px) 0 12px;
+    flex: 1;
+  }
+
+  /* ---- header ---- */
+  .laurel { width: clamp(140px, 34vw, 220px); opacity: .9; }
+
+  h1 {
+    font-family: var(--serif-latin);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 9vw, 4.6rem);
+    letter-spacing: .18em;
+    text-indent: .18em; /* balance letter-spacing */
+    background: linear-gradient(180deg, #f6e3a8 0%, var(--gold) 38%, #a9772f 70%, #e8c874 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 24px rgba(232, 200, 116, .18);
+    margin-top: 6px;
+  }
+
+  .subtitle {
+    font-size: clamp(1.05rem, 3.4vw, 1.5rem);
+    letter-spacing: .9em;
+    text-indent: .9em;
+    color: var(--parchment-dim);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  .tagline {
+    margin-top: 14px;
+    font-size: clamp(.82rem, 2.6vw, .98rem);
+    color: rgba(233, 221, 199, .55);
+    letter-spacing: .12em;
+    text-align: center;
+  }
+
+  /* ---- ornamental divider ---- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: min(80%, 420px);
+    margin: clamp(18px, 3.5vh, 34px) 0;
+    color: var(--bronze);
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--bronze-dark));
+  }
+  .divider::after { background: linear-gradient(90deg, var(--bronze-dark), transparent); }
+  .divider svg { flex-shrink: 0; }
+
+  /* ---- altar card ---- */
+  .altar {
+    width: 100%;
+    border: 1px solid rgba(192, 138, 62, .5);
+    outline: 1px solid rgba(192, 138, 62, .18);
+    outline-offset: 5px;
+    border-radius: 6px;
+    background:
+      linear-gradient(180deg, rgba(58, 38, 24, .55), rgba(24, 16, 11, .8)),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .012) 0 2px, transparent 2px 6px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(232, 200, 116, .12);
+    padding: clamp(26px, 5vw, 48px) clamp(18px, 5vw, 56px) clamp(30px, 5vw, 52px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  /* corner ornaments */
+  .altar i {
+    position: absolute;
+    width: 18px; height: 18px;
+    border-color: var(--bronze);
+    border-style: solid;
+    border-width: 0;
+    opacity: .85;
+  }
+  .altar i:nth-child(1) { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
+  .altar i:nth-child(2) { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
+  .altar i:nth-child(3) { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+  .altar i:nth-child(4) { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .goblet { width: clamp(76px, 18vw, 110px); filter: drop-shadow(0 6px 18px rgba(232, 200, 116, .22)); }
+
+  .prompt {
+    margin-top: 18px;
+    font-size: clamp(.95rem, 3vw, 1.12rem);
+    color: var(--parchment-dim);
+    letter-spacing: .3em;
+    text-indent: .3em;
+  }
+
+  /* ---- result ---- */
+  .result {
+    margin-top: clamp(14px, 2.5vh, 22px);
+    min-height: clamp(4.6rem, 14vw, 6.4rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .drink-name {
+    font-size: clamp(2rem, 8.5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-indent: .22em;
+    color: var(--parchment);
+    transition: opacity .08s linear;
+  }
+  .drink-name.rolling { opacity: .65; filter: blur(.6px); }
+  .drink-name.reveal { animation: reveal .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes reveal {
+    0%   { transform: scale(.7); opacity: 0; }
+    60%  { transform: scale(1.08); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .drink-name.epic {
+    background: linear-gradient(180deg, #fff3c4, var(--gold) 45%, #c99b3f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 34px rgba(232, 200, 116, .55);
+  }
+  .drink-name.rare { color: #9fb6c6; text-shadow: 0 0 22px rgba(159, 182, 198, .35); }
+
+  .flavor {
+    margin-top: 12px;
+    font-size: clamp(.88rem, 3vw, 1.05rem);
+    color: rgba(233, 221, 199, .68);
+    letter-spacing: .08em;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity .6s ease .1s;
+    min-height: 1.4em;
+  }
+  .flavor.show { opacity: 1; }
+
+  /* ---- button ---- */
+  .pour-btn {
+    margin-top: clamp(20px, 3.5vh, 32px);
+    font-family: var(--serif-cjk);
+    font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: .32em;
+    text-indent: .32em;
+    color: #2a1a0a;
+    background: linear-gradient(180deg, #f2d992 0%, var(--bronze) 55%, #8d6226 100%);
+    border: 1px solid rgba(60, 38, 12, .8);
+    border-radius: 4px;
+    padding: clamp(13px, 2.4vh, 17px) clamp(30px, 8vw, 58px);
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(192, 138, 62, .28), inset 0 1px 0 rgba(255, 240, 200, .7);
+    transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pour-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 30px rgba(232, 200, 116, .4), inset 0 1px 0 rgba(255, 240, 200, .8);
+  }
+  .pour-btn:active:not(:disabled) { transform: translateY(2px) scale(.98); }
+  .pour-btn:disabled { cursor: default; filter: saturate(.5) brightness(.8); }
+
+  footer {
+    position: relative;
+    z-index: 2;
+    padding: 18px 16px 22px;
+    font-size: .74rem;
+    color: rgba(185, 169, 138, .5);
+    text-align: center;
+    letter-spacing: .06em;
+    line-height: 1.8;
+  }
+  footer a { color: rgba(232, 200, 116, .55); text-decoration: none; }
+
+  /* portrait / narrow screens */
+  @media (max-width: 640px) {
+    .subtitle { letter-spacing: .55em; text-indent: .55em; }
+    .altar { outline-offset: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ember { display: none; }
+    .drink-name.reveal { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- laurel wreath -->
+  <svg class="laurel" viewBox="0 0 200 60" fill="none" aria-hidden="true">
+    <g stroke="#c08a3e" stroke-width="1.6" stroke-linecap="round">
+      <path d="M100 52 C 60 52, 28 34, 22 8" />
+      <path d="M100 52 C 140 52, 172 34, 178 8" />
+    </g>
+    <g fill="#c08a3e" opacity=".9">
+      <ellipse cx="34" cy="16" rx="3" ry="7.5" transform="rotate(-42 34 16)"/>
+      <ellipse cx="46" cy="27" rx="3" ry="7.5" transform="rotate(-32 46 27)"/>
+      <ellipse cx="60" cy="36" rx="3" ry="7.5" transform="rotate(-22 60 36)"/>
+      <ellipse cx="76" cy="43" rx="3" ry="7.5" transform="rotate(-12 76 43)"/>
+      <ellipse cx="92" cy="47" rx="3" ry="7.5" transform="rotate(-5 92 47)"/>
+      <ellipse cx="166" cy="16" rx="3" ry="7.5" transform="rotate(42 166 16)"/>
+      <ellipse cx="154" cy="27" rx="3" ry="7.5" transform="rotate(32 154 27)"/>
+      <ellipse cx="140" cy="36" rx="3" ry="7.5" transform="rotate(22 140 36)"/>
+      <ellipse cx="124" cy="43" rx="3" ry="7.5" transform="rotate(12 124 43)"/>
+      <ellipse cx="108" cy="47" rx="3" ry="7.5" transform="rotate(5 108 47)"/>
+    </g>
+    <circle cx="100" cy="10" r="4.5" fill="#e8c874"/>
+  </svg>
+
+  <h1>MARS</h1>
+  <div class="subtitle">庆功宴</div>
+  <p class="tagline">首战告捷 · 战神设宴 · 与凯旋者共饮</p>
+
+  <div class="divider">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <path d="M13 2 L16 10 L24 13 L16 16 L13 24 L10 16 L2 13 L10 10 Z" fill="#c08a3e"/>
+    </svg>
+  </div>
+
+  <section class="altar" aria-live="polite">
+    <i></i><i></i><i></i><i></i>
+
+    <!-- bronze goblet -->
+    <svg class="goblet" viewBox="0 0 120 140" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f0d68e"/>
+          <stop offset=".5" stop-color="#c08a3e"/>
+          <stop offset="1" stop-color="#7a5424"/>
+        </linearGradient>
+        <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c8453a"/>
+          <stop offset="1" stop-color="#5f1d16"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 14 h80 c0 34 -16 52 -40 56 c-24 -4 -40 -22 -40 -56 Z" fill="url(#cup)"/>
+      <path d="M28 22 h64 c-2 24 -14 38 -32 42 c-18 -4 -30 -18 -32 -42 Z" fill="url(#wine)"/>
+      <ellipse cx="60" cy="22" rx="32" ry="5" fill="#e06a55" opacity=".85"/>
+      <rect x="56" y="70" width="8" height="38" rx="3" fill="url(#cup)"/>
+      <path d="M34 122 c0 -8 12 -12 26 -12 s26 4 26 12 v6 H34 Z" fill="url(#cup)"/>
+      <circle cx="60" cy="46" r="6" fill="#e8c874" opacity=".9"/>
+      <circle cx="60" cy="46" r="2.6" fill="#8e2c22"/>
+    </svg>
+
+    <p class="prompt">战神今晚喝什么?</p>
+
+    <div class="result">
+      <div class="drink-name" id="drinkName">?</div>
+      <div class="flavor" id="flavor"></div>
+    </div>
+
+    <button class="pour-btn" id="pourBtn" type="button">为 Mars 斟酒</button>
+  </section>
+</main>
+
+<footer>
+  非商业同人作品 · Dota 2 与 Mars 相关内容版权归 Valve Corporation 所有<br>
+  A fan-made tribute. Dota 2 is a registered trademark of Valve Corporation.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var DRINKS = [
+    { name: "威士忌",   line: "烈如战火,正合我意!",             weight: 16 },
+    { name: "麦酒",     line: "战士的口粮,给我来一桶!",         weight: 16 },
+    { name: "蜂蜜酒",   line: "甜美的胜利,就该配甜美的酒。",     weight: 14 },
+    { name: "红葡萄酒", line: "罗马的血液,敬凯旋!",             weight: 14 },
+    { name: "白兰地",   line: "文明人的喝法?偶尔也不错。",       weight: 10 },
+    { name: "朗姆酒",   line: "海员的私藏——现在充公了!",        weight: 10 },
+    { name: "清水",     line: "今晚……我值岗。",                  weight: 4, cls: "rare" },
+    { name: "众神琼浆", line: "奥林匹斯的馈赠!今夜不醉不归!",   weight: 2, cls: "epic" }
+  ];
+
+  var TOTAL_WEIGHT = DRINKS.reduce(function (s, d) { return s + d.weight; }, 0);
+
+  function pickDrink() {
+    var r = Math.random() * TOTAL_WEIGHT;
+    for (var i = 0; i < DRINKS.length; i++) {
+      r -= DRINKS[i].weight;
+      if (r < 0) return DRINKS[i];
+    }
+    return DRINKS[0];
+  }
+
+  var nameEl = document.getElementById("drinkName");
+  var flavorEl = document.getElementById("flavor");
+  var btn = document.getElementById("pourBtn");
+  var rolling = false;
+
+  btn.addEventListener("click", function () {
+    if (rolling) return;
+    rolling = true;
+    btn.disabled = true;
+    flavorEl.classList.remove("show");
+    nameEl.className = "drink-name rolling";
+
+    var final = pickDrink();
+    var delay = 60;
+    var elapsed = 0;
+    var DURATION = 1900;
+
+    (function spin() {
+      var teaser = DRINKS[Math.floor(Math.random() * DRINKS.length)];
+      nameEl.textContent = teaser.name;
+      elapsed += delay;
+      delay = Math.min(delay * 1.14, 260);
+      if (elapsed < DURATION) {
+        setTimeout(spin, delay);
+      } else {
+        nameEl.textContent = final.name;
+        nameEl.className = "drink-name reveal" + (final.cls ? " " + final.cls : "");
+        flavorEl.textContent = "「" + final.line + "」";
+        flavorEl.classList.add("show");
+        rolling = false;
+        btn.disabled = false;
+        btn.textContent = "再来一杯";
+      }
+    })();
+  });
+
+  /* ---- ambient embers ---- */
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (var i = 0; i < 16; i++) {
+      var e = document.createElement("span");
+      e.className = "ember";
+      var size = 2 + Math.random() * 4;
+      e.style.width = size + "px";
+      e.style.height = size + "px";
+      e.style.left = Math.random() * 100 + "vw";
+      e.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+      e.style.animationDuration = (7 + Math.random() * 9) + "s";
+      e.style.animationDelay = (-Math.random() * 14) + "s";
+      document.body.appendChild(e);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
