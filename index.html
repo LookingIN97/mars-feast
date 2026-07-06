@@ -351,14 +351,87 @@
   "use strict";
 
   var DRINKS = [
-    { name: "威士忌",   line: "烈如战火,正合我意!",             weight: 16 },
-    { name: "麦酒",     line: "战士的口粮,给我来一桶!",         weight: 16 },
-    { name: "蜂蜜酒",   line: "甜美的胜利,就该配甜美的酒。",     weight: 14 },
-    { name: "红葡萄酒", line: "罗马的血液,敬凯旋!",             weight: 14 },
-    { name: "白兰地",   line: "文明人的喝法?偶尔也不错。",       weight: 10 },
-    { name: "朗姆酒",   line: "海员的私藏——现在充公了!",        weight: 10 },
-    { name: "清水",     line: "今晚……我值岗。",                  weight: 4, cls: "rare" },
-    { name: "众神琼浆", line: "奥林匹斯的馈赠!今夜不醉不归!",   weight: 2, cls: "epic" }
+    { name: "威士忌", weight: 12, lines: [
+      "烈如战火,正合我意!",
+      "橡木桶陈酿?闻起来像攻城锤。",
+      "一口下去,嗓子里也在打仗。",
+      "琥珀色的?那是凝固的战意。"
+    ]},
+    { name: "麦酒", weight: 12, lines: [
+      "战士的口粮,给我来一桶!",
+      "泡沫比我的盾还厚,好兆头。",
+      "军团传统:第一杯,敬阵亡的兄弟。",
+      "别用杯子,用头盔装!"
+    ]},
+    { name: "蜂蜜酒", weight: 10, lines: [
+      "甜美的胜利,就该配甜美的酒。",
+      "蜜蜂也是勇士,采蜜如征战。",
+      "喝完这杯,连奥林匹斯都是甜的。"
+    ]},
+    { name: "红葡萄酒", weight: 10, lines: [
+      "罗马的血液,敬凯旋!",
+      "醒酒?战神的酒自己会醒。",
+      "这一杯,敬竞技场上的败者。",
+      "踩葡萄和踩敌人,我都很在行。"
+    ]},
+    { name: "白兰地", weight: 8, lines: [
+      "文明人的喝法?偶尔也不错。",
+      "摇杯是给诗人的,我直接干。",
+      "火烧过的葡萄酒——听着就像我的战术。"
+    ]},
+    { name: "朗姆酒", weight: 8, lines: [
+      "海员的私藏——现在充公了!",
+      "昆卡欠我的那瓶,先记在账上。",
+      "甲板上喝这个不晕船?骗人的。"
+    ]},
+    { name: "伏特加", weight: 8, lines: [
+      "透明如清水?那我可要提防了。",
+      "北境的火焰,上好的战利品。",
+      "喝前是液体,喝下是烈焰。"
+    ]},
+    { name: "黑啤", weight: 8, lines: [
+      "黑得像我的战场记忆。",
+      "这杯稠得能当晚饭。",
+      "苦?打了胜仗,苦的也是甜的。"
+    ]},
+    { name: "米酒", weight: 6, lines: [
+      "东方的酿法,还要温着喝?讲究。",
+      "软刀子,后劲埋伏得像一场夜袭。",
+      "闻着温和,喝倒过不少莽夫。"
+    ]},
+    { name: "龙舌兰", weight: 6, lines: [
+      "先舔盐?战场上流的汗还不够咸吗?",
+      "仙人掌都能酿酒,凡人真有办法。",
+      "一口闷,柠檬留给俘虏。"
+    ]},
+    { name: "苦艾酒", weight: 5, lines: [
+      "绿色的缪斯?我只信红色的胜利。",
+      "诗人喝了写诗,战神喝了写战报。",
+      "据说会看见幻象——我看见了下一场大胜。"
+    ]},
+    { name: "香料热红酒", weight: 5, lines: [
+      "香料是行军路上……征集来的。",
+      "冬季攻势里唯一的慰藉。",
+      "肉桂、丁香、凯旋,一样都不能少。"
+    ]},
+    { name: "清水", weight: 4, cls: "rare", lines: [
+      "今晚……我值岗。",
+      "清醒,是给明天的敌人最基本的尊重。",
+      "斯巴达式庆功,懂的都懂。"
+    ]},
+    { name: "羊奶", weight: 3, cls: "rare", lines: [
+      "谁把伙房的羊奶端上来了?!……真香。",
+      "别笑。喝这个的时候我才八岁。"
+    ]},
+    { name: "空酒杯", weight: 2, cls: "rare", lines: [
+      "酒窖被 Axe 洗劫了……记上,双倍奉还。",
+      "倒酒的呢?!去把辎重官叫来!"
+    ]},
+    { name: "众神琼浆", weight: 2, cls: "epic", lines: [
+      "奥林匹斯的馈赠!今夜不醉不归!",
+      "宙斯的珍藏——放心,他不会介意的。",
+      "喝下它,凡人也能听见神谕。"
+    ]}
   ];
 
   var TOTAL_WEIGHT = DRINKS.reduce(function (s, d) { return s + d.weight; }, 0);
@@ -399,7 +472,8 @@
       } else {
         nameEl.textContent = final.name;
         nameEl.className = "drink-name reveal" + (final.cls ? " " + final.cls : "");
-        flavorEl.textContent = "「" + final.line + "」";
+        var line = final.lines[Math.floor(Math.random() * final.lines.length)];
+        flavorEl.textContent = "「" + line + "」";
         flavorEl.classList.add("show");
         rolling = false;
         btn.disabled = false;
